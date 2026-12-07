@@ -2,7 +2,7 @@
 
 **A native Android library manager, downloader, and multi-engine runner for games and visual novels, with configurable sources and content preferences.**
 
-This repository hosts **pre-built APKs and release notes** for public testing. The application's source code lives in a separate private repository during this alpha phase.
+This repository hosts **pre-built APKs and release notes** for Rosetta Gaming. The application's source code currently lives in a separate private repository.
 
 ---
 
@@ -21,22 +21,25 @@ Anyone who plays games or visual novels on Android and is tired of juggling brow
 - **One download manager, many hosts** — automatic link resolution across MediaFire, GoFile, PixelDrain, Google Drive, Rapidgator, and more, with resumable (Range-request) transfers and a real progress/speed display. Hosts that require solving a real captcha or clicking through an ad page fall back to an in-app browser view — with built-in ad-blocking and popup/click-hijack protection — instead of dumping you into your phone's default browser.
 - **Automatic archive handling** — ZIP/RAR/7z extraction, including password-protected and RAR5 archives, with correct handling of non-UTF-8 (Shift-JIS) filenames common in Japanese-authored releases.
 - **Multi-engine game runner** — RPG Maker MV/MZ and TyranoScript run through an in-app WebView-based host; Ren'Py games use embedded native runtimes; compatible Godot games use a unified companion; and an experimental PC/Windows runner handles selected WOLF RPG and other Windows titles.
+- **Native Steam support** — sign in, browse the owned library, download purchased depots, launch supported Windows games through the PC Runner and synchronize compatible Cloud Saves across devices.
 - **A real library** — cover art, categories, source and engine filters, play statistics, version metadata, developer collections and patch/mod management instead of a flat folder of `.zip` files.
+- **Per-game player journal** — keep dated notes and screenshots next to each installed game, including captures made directly from supported runners.
 - **Torrent/magnet awareness** — if a source's only distribution method is a `.torrent` or magnet link, Rosetta hands it off to your own BitTorrent app rather than pretending to support it.
 
-## What's new in 0.94.5-alpha
+## What's new in 1.0.0
 
-- **F95Zone** search now follows the current XenForo flow, watched content is available natively, and live thread prefixes/game tags are synchronized with the source UI.
-- The dashboard adds **Picks of the Day**, and featured cards now open their underlying games or source pages directly.
-- **GoFile and DataNodes downloads** handle blank/intermediate pages, JavaScript `fetch` handoffs and final CDN URLs more reliably.
-- The library adds a persistent **three-column card grid** for denser collections.
-- Developer names and source links persist with installed games; supported links route into Rosetta's native browser while external links retain their normal fallback.
+- **Steam** is now an operational native source with authentication, owned-library browsing, high-throughput depot downloads, PC Runner launch integration and real Cloud Save synchronization.
+- The native game-facing Steam bridge provides persona/presence, read-only stats and achievements, Remote Storage and Cloud APIs. Multiplayer transport and stat/achievement writes remain planned.
+- **SubscribeStar** gains persistent native authentication, feed and creator navigation, complete post media/metadata extraction and Rosetta-managed download links.
+- The new **player journal** stores dated notes, imported images and screenshots captured from supported runners.
+- Steam links found in RyuuGames and other sources route to the native Steam detail and owned-game install flow.
+- Compatibility expanded across Ren'Py 8.0.3, protected RPG Maker/NW.js/Electron games, encrypted Godot packs and several source/download flows.
 
-See the [0.94.5-alpha release](../../releases/tag/v0.94.5-alpha) for downloads and validation details. Source range: [`d5ccdbd...950cc88`](https://github.com/StarsFord/StarsRemote/compare/d5ccdbd4bdc02bc05a10c6d725846c0376a3fbfa...950cc889324e014c8ed3e82d581b94d15a4a5443).
+See the [1.0.0 release](../../releases/tag/v1.0.0) for downloads and validation details. Source range: [`950cc88...fac6997`](https://github.com/StarsFord/StarsRemote/compare/950cc889324e014c8ed3e82d581b94d15a4a5443...fac6997e5cafc3beb5782c29d83c558bf3afeb5e).
 
 ## Installation
 
-1. Download the APK matching your device's architecture from the [0.94.5-alpha release](../../releases/tag/v0.94.5-alpha).
+1. Download the APK matching your device's architecture from the [1.0.0 release](../../releases/tag/v1.0.0).
 2. Enable "Install unknown apps" for your browser/file manager if prompted (this is a normal Android requirement for anything installed outside the Play Store).
 3. Install and open.
 
@@ -51,7 +54,7 @@ Not sure which your phone is? If the `arm64-v8a` build installs, use it — it's
 
 ## Status
 
-This is an **alpha** (`0.94.5-alpha`). Expect bugs, rough edges, and experimental engine compatibility paths. Debug-signed builds for now; a proper release-signed pipeline comes later.
+The current public release is **1.0.0**. Some engine compatibility paths and the PC/Windows runner remain experimental. Builds retain Rosetta's existing signing identity so they update previous public installations normally.
 
 ## Planned implementations
 
